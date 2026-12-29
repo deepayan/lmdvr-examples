@@ -1,0 +1,194 @@
+---
+title: "Visualizing Univariate Distributions"
+---
+
+## Topics covered
+
+* Kernel Density Plot, Histogram
+* Theoretical Q-Q plot, Empirical CDF plot
+* Two-sample Q-Q plot
+* Comparative Box and Whisker plots, Violin plots
+* Comparative Strip charts
+* Discrete distributions
+
+```{r}
+#| label: chap03-setup
+library("lattice")
+```
+
+## Figure 3.1 {#figure-3-1}
+
+```{r}
+#| label: chap03-fig01
+#| fig-height: 4
+densityplot(~ eruptions, data = faithful)
+```
+
+## Figure 3.2 {#figure-3-2}
+
+```{r}
+#| label: chap03-fig02
+#| fig-height: 4
+densityplot(~ eruptions, data = faithful, 
+            kernel = "rect", bw = 0.2, plot.points = "rug", n = 200)
+```
+
+## Figure 3.3 {#figure-3-3}
+
+```{r}
+#| label: chap03-fig03
+#| fig-height: 7
+library("latticeExtra")
+data(gvhd10)
+densityplot(~log(FSC.H) | Days, data = gvhd10, 
+            plot.points = FALSE, ref = TRUE, layout = c(2, 4))
+```
+
+## Figure 3.4 {#figure-3-4}
+
+```{r}
+#| label: chap03-fig04
+#| fig-height: 7
+histogram(~log2(FSC.H) | Days, gvhd10, xlab = "log Forward Scatter",
+          type = "density", nint = 50, layout = c(2, 4))
+```
+
+## Figure 3.5 {#figure-3-5}
+
+```{r}
+#| label: chap03-fig05
+#| fig-height: 6
+data(Chem97, package = "mlmRev")
+qqmath(~ gcsescore | factor(score), data = Chem97, 
+       f.value = ppoints(100))
+```
+
+## Figure 3.6 {#figure-3-6}
+
+```{r}
+#| label: chap03-fig06
+#| fig-height: 5
+qqmath(~ gcsescore | gender, Chem97, groups = score, aspect = "xy", 
+       f.value = ppoints(100), auto.key = list(space = "right"),
+       xlab = "Standard Normal Quantiles", 
+       ylab = "Average GCSE Score")
+```
+
+## Figure 3.7 {#figure-3-7}
+
+```{r}
+#| label: chap03-fig07
+#| fig-height: 5
+Chem97.mod <- transform(Chem97, gcsescore.trans = gcsescore^2.34)
+qqmath(~ gcsescore.trans | gender, Chem97.mod, groups = score,
+       f.value = ppoints(100), aspect = "xy",
+       auto.key = list(space = "right", title = "score"), 
+       xlab = "Standard Normal Quantiles", 
+       ylab = "Transformed GCSE Score")
+```
+
+## Figure 3.8 {#figure-3-8}
+
+```{r}
+#| label: chap03-fig08
+#| fig-height: 5
+library("latticeExtra")
+ecdfplot(~ gcsescore | factor(score), data = Chem97, 
+         groups = gender, auto.key = list(columns = 2),
+         subset = gcsescore > 0, xlab = "Average GCSE Score")
+```
+
+## Figure 3.9 {#figure-3-9}
+
+::: {.callout-note}
+**Erratum (Page 45):** The first printing of the book used `xlab = "Standard Normal Quantiles"` here; it has been corrected to `xlab = "Uniform(0, 1) Quantiles"`.
+:::
+
+```{r}
+#| label: chap03-fig09
+#| fig-height: 6
+qqmath(~ gcsescore | factor(score), data = Chem97, groups = gender, 
+       auto.key = list(points = FALSE, lines = TRUE, columns = 2),
+       subset = gcsescore > 0, type = "l", distribution = qunif, 
+       prepanel = prepanel.qqmathline, aspect = "xy",
+       xlab = "Uniform(0, 1) Quantiles", 
+       ylab = "Average GCSE Score")
+```
+
+## Figure 3.10 {#figure-3-10}
+
+```{r}
+#| label: chap03-fig10
+#| fig-height: 7
+qq(gender ~ gcsescore | factor(score), Chem97, 
+   f.value = ppoints(100), aspect = 1)
+```
+
+## Figure 3.11 {#figure-3-11}
+
+```{r}
+#| label: chap03-fig11
+#| fig-height: 4.5
+bwplot(factor(score) ~ gcsescore | gender, data = Chem97, 
+       xlab = "Average GCSE Score")
+```
+
+## Figure 3.12 {#figure-3-12}
+
+```{r}
+#| label: chap03-fig12
+#| fig-height: 5.5
+bwplot(gcsescore^2.34 ~ gender | factor(score), Chem97, 
+       varwidth = TRUE, layout = c(6, 1),
+       ylab = "Transformed GCSE score")
+```
+
+## Figure 3.13 {#figure-3-13}
+
+```{r}
+#| label: chap03-fig13
+#| fig-height: 6
+bwplot(Days ~ log(FSC.H), data = gvhd10, 
+       xlab = "log(Forward Scatter)", ylab = "Days Past Transplant")
+```
+
+## Figure 3.14 {#figure-3-14}
+
+```{r}
+#| label: chap03-fig14
+#| fig-height: 6
+bwplot(Days ~ log(FSC.H), gvhd10, 
+       panel = panel.violin, box.ratio = 3,
+       xlab = "log(Forward Scatter)", 
+       ylab = "Days Past Transplant")
+```
+
+## Figure 3.15 {#figure-3-15}
+
+```{r}
+#| label: chap03-fig15
+#| fig-height: 5.5
+stripplot(factor(mag) ~ depth, quakes)
+```
+
+## Figure 3.16 {#figure-3-16}
+
+```{r}
+#| label: chap03-fig16
+#| fig-height: 5.5
+stripplot(depth ~ factor(mag), quakes, 
+          jitter.data = TRUE, alpha = 0.6,
+          xlab = "Magnitude (Richter)", ylab = "Depth (km)")
+```
+
+## Figure 3.17 {#figure-3-17}
+
+```{r}
+#| label: chap03-fig17
+#| fig-height: 5.5
+stripplot(sqrt(abs(residuals(lm(yield~variety+year+site)))) ~ site, 
+          data = barley, groups = year, jitter.data = TRUE,
+          auto.key = list(points = TRUE, lines = TRUE, columns = 2),
+          type = c("p", "a"), fun = median,
+          ylab = expression(abs("Residual Barley Yield")^{1 / 2}))
+```

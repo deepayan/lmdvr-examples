@@ -1,48 +1,54 @@
 ---
-title: "Chapter 1: Introduction"
+title: "Introduction"
 ---
 
-# Topics covered
+## Topics covered
 
 * Basic usage; high level functions
-
 * Conditioning
-
 * Superposition (a.k.a. grouping)
-
 * `trellis` objects
 
-
 ```{r}
+#| label: chap01-setup
+library("lattice")
+
 data(Chem97, package = "mlmRev")
 xtabs( ~ score, data = Chem97)
-library("lattice")
 ```
 
-## Figure 1.1
+## Figure 1.1 {#figure-1-1}
 
 ```{r}
+#| label: chap01-fig01
+#| fig-height: 5
 histogram(~ gcsescore | factor(score), data = Chem97)
 ```
 
-## Figure 1.2
+## Figure 1.2 {#figure-1-2}
 
 ```{r}
+#| label: chap01-fig02
+#| fig-height: 5
 densityplot(~ gcsescore | factor(score), data = Chem97, 
             plot.points = FALSE, ref = TRUE)
 ```
 
-## Figure 1.3
+## Figure 1.3 {#figure-1-3}
 
 ```{r}
+#| label: chap01-fig03
+#| fig-height: 5
 densityplot(~ gcsescore, data = Chem97, groups = score,
             plot.points = FALSE, ref = TRUE,
             auto.key = list(columns = 3))
 ```
 
-## Figure 1.4
+## Figure 1.4 {#figure-1-4}
 
 ```{r}
+#| label: chap01-fig04
+#| fig-height: 12.5
 tp1 <- histogram(~ gcsescore | factor(score), data = Chem97)
 tp2 <- 
     densityplot(~ gcsescore, data = Chem97, groups = score,
@@ -53,4 +59,3 @@ summary(tp1)
 plot(tp1, split = c(1, 1, 1, 2))
 plot(tp2, split = c(1, 2, 1, 2), newpage = FALSE)
 ```
-

@@ -1,14 +1,28 @@
 project:
-  type: website
+  type: book
 
-website:
+book:
   title: "Examples from Lattice Book"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
-      - chap01.qmd
+  author: "Deepayan Sarkar"
+  chapters:
+    - index.qmd
+    - chap01.qmd
+    - chap02.qmd
+    - chap03.qmd
+    - chap04.qmd
+    - chap05.qmd
+    - chap06.qmd
+    - chap07.qmd
+    - chap08.qmd
+    - chap09.qmd
+    - chap10.qmd
+    - chap11.qmd
+    - chap12.qmd
+    - chap13.qmd
+    - chap14.qmd
+
+execute:
+  freeze: auto
 
 format:
   html:
@@ -17,6 +31,6 @@ format:
       - brand
     css: styles.css
     toc: true
-
-
-
+    number-depth: 1
+    lightbox: true
+    fig-width: 9

@@ -1,7 +1,4 @@
----
-title: "Examples from Lattice Book"
----
+# Preface {.unnumbered}
 
-This is a Quarto website.
+Code examples and figures from *Lattice: Multivariate Data Visualization with R* by Deepayan Sarkar (Springer, 2008).
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
