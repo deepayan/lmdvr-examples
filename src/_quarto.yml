@@ -34,3 +34,5 @@ format:
     number-depth: 1
     lightbox: true
     fig-width: 9
+    fig-format: svg
+
